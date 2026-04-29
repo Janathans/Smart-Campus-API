@@ -1,0 +1,64 @@
+SMART CAMPUS API - NetBeans + Tomcat 9 Setup (javax WAR)
+
+1. Requirements
+- JDK 11 installed
+- Apache NetBeans installed
+- Apache Tomcat 9 installed
+
+2. Open project in NetBeans
+- Open NetBeans
+- File > Open Project
+- Select the folder: smart-campus-war-tomcat9
+- Open Project
+
+3. Configure Tomcat 9 in NetBeans
+- In NetBeans: Tools > Servers
+- Click Add Server
+- Choose Apache Tomcat or TomEE
+- Browse and select your Tomcat 9 installation folder
+- Finish
+
+4. Project properties
+- Right-click project > Properties
+- Sources > Source/Binary Format = JDK 11
+- Run > Server = Tomcat 9
+- Run > Relative URL = /api/v1/
+- If Context Path field appears, set Context Path = /smart-campus-api
+
+5. Clean and build
+- Right-click project > Clean and Build
+- NetBeans should create target/smart-campus-api.war
+
+6. Run/deploy
+- Right-click project > Run
+- NetBeans deploys the WAR to Tomcat 9
+
+7. URLs
+Base app:
+http://localhost:8080/smart-campus-api/
+
+API base:
+http://localhost:8080/smart-campus-api/api/v1/
+
+Common example endpoints:
+http://localhost:8080/smart-campus-api/api/v1/debug
+http://localhost:8080/smart-campus-api/api/v1/discovery
+http://localhost:8080/smart-campus-api/api/v1/rooms
+http://localhost:8080/smart-campus-api/api/v1/sensors
+http://localhost:8080/smart-campus-api/api/v1/readings
+
+8. Important note
+Use Tomcat 9 only with this project version.
+Do NOT use Tomcat 10 for this version because Tomcat 10 expects jakarta.* packages, while this project now uses javax.* packages.
+
+9. If the project does not run
+- Make sure Tomcat 9 is selected, not Tomcat 10
+- Make sure JDK 11 is selected
+- Clean and Build again
+- Stop any old Tomcat process using port 8080
+- Delete old deployed copies from Tomcat webapps if needed, then redeploy
+
+10. Expected packaging
+- packaging = war in pom.xml
+- web.xml exists in src/main/webapp/WEB-INF/web.xml
+- No standalone main() method is needed
